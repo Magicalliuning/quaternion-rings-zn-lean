@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "QuaternionRingsZn.thm_multiplicative",
+    "QuaternionRingsZn.thm_isometry_criterion",
+    "QuaternionRingsZn.thm_two_pow",
+    "QuaternionRingsZn.thm_odd_prime_pow",
+    "QuaternionRingsZn.thm_main"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

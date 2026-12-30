@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Isomorphism Classes of Generalized Quaternion Rings over Z_n (arXiv:2612.46262)"
+  description: >-
+    Self-contained Lean 4 (v4.35.0, pure Mathlib) formalization of P. Fortuny Ayuso,
+    J. M. Grau Ribas, A. M. Oller-Marcen, and R. Sanchez Galan (arXiv:2612.46262),
+    proving the complete classification and exact count N(n) of ring isomorphism classes of
+    generalized quaternion rings H(a, b) over Z/nZ for all n >= 1, including multiplicativity,
+    the ternary quadratic form isometry criterion over Z/(2^k)Z, exact values and closed formula
+    N(2^k) = 8 k^2 - 60 k + 166 (k >= 7), and a self-contained proof of the odd prime power
+    formula N(p^e) = 2 e^2 + 2.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
+classification:
+  arxiv: ["math.RA", "math.NT"]
+  msc2020: ["16H05", "11E08", "16P10", "11R52"]
+
+sources:
+  - title: "The number of isomorphism classes of generalized quaternion rings over Z_n"
+    authors:
+      - "P. Fortuny Ayuso"
+      - "J. M. Grau Ribas"
+      - "A. M. Oller-Marcen"
+      - "R. Sanchez Galan"
+    id: "arXiv:2612.46262"
+    type: "paper"
+    location: "https://arxiv.org/abs/2612.46262"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes Theorem 1 (main theorem) and all structural theorems (Lemma 2, Theorem 5 / Theorem A,
+    Remark 3, Proposition 13, Theorem 14 / Theorem C) of arXiv:2612.46262 verbatim over pure
+    Mathlib (QuaternionAlgebra, ZMod, Matrix, Nat.card, Nat.factorization), together with a
+    self-contained proof of the odd prime power count N(p^e) = 2 e^2 + 2 so that Theorem 1 holds
+    unconditionally for all n >= 1. No hypotheses are weakened and no external axioms are introduced.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-neon-xhigh"]
+      framework: "Antigravity"
+      tool_setup: "AI-assisted Lean 4 formalization compiled and audited on Linux with Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679"
+      cost:
+        wall_time: "~90 minutes"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Formalized directly from arXiv:2612.46262 TeX source using pure ZMod (2^k) and ZMod (p^e) ternary quadratic form classification, explicit binary moves, elementary Hensel lifting, and primitive isotropy invariants."
+  spend_usd: "subscription-based"
+  notes: "End-to-end formalization with strict -DwarningAsError=true and axiom audit."
+
+fidelity:
+  divergences: >-
+    None known. Generalized quaternion rings H(a, b) over Z/nZ are represented directly by
+    Mathlib's QuaternionAlgebra (ZMod n) a 0 b (i^2 = a, j^2 = b, ij = -ji), and N(n) is defined
+    as Nat.card of the quotient of ZMod n × ZMod n by RingEquiv. The odd prime power count
+    N(p^e) = 2 e^2 + 2 cited from [GMO18] in the paper is also proved from first principles so that
+    Theorem 1 is completely unconditional.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Magicalliuning"
+  notes: >-
+    Verified that Challenge.lean and Solution.lean match statement-for-statement using pure
+    Mathlib definitions with zero custom definition holes, zero sorry/admit/native_decide
+    outside Challenge.lean, and strictly standard axioms [propext, Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "QuaternionRingsZn"
+  statements:
+    - source: "Lemma 2 (multiplicativity N(m * n) = N(m) * N(n) for coprime m, n)"
+      lean: "QuaternionRingsZn.thm_multiplicative"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match via CRT decomposition of QuaternionAlgebra over ZMod (m * n)."
+    - source: "Theorem 5 / Theorem A (isometry criterion for H(c, d) ≅ H(a, b) over Z/(2^k)Z, k ≥ 2)"
+      lean: "QuaternionRingsZn.thm_isometry_criterion"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match using Matrix (Fin 3) (Fin 3) (ZMod (2^k)) with IsUnit M.det."
+    - source: "Remark 3, Proposition 13, Theorem 14 / Theorem C (exact values and formula for N(2^k))"
+      lean: "QuaternionRingsZn.thm_two_pow"
+      module: "Solution"
+      status: "proved"
+      note: "Exact values for k = 0..7, closed formula 8k^2 + 166 - 60k, and recurrence N(2^(k+1)) = N(2^k) + 16k - 52 for k ≥ 7."
+    - source: "Odd prime power formula N(p^e) = 2e^2 + 2 (cited from [GMO18])"
+      lean: "QuaternionRingsZn.thm_odd_prime_pow"
+      module: "Solution"
+      status: "proved"
+      note: "Proved self-contained via Jordan decomposition and Hensel lifting over ZMod (p^e)."
+    - source: "Theorem 1 (main theorem: closed formula for N(n) for all n ≥ 1)"
+      lean: "QuaternionRingsZn.thm_main"
+      module: "Solution"
+      status: "proved"
+      note: "Exact closed formula combining 2-power and odd-prime-power factors via Nat.factorization."
+
+acknowledgements: "Built with Lean 4 (v4.35.0) and Mathlib."
